@@ -137,7 +137,13 @@ class DPT_DINOv2(nn.Module):
 
         torch.manual_seed(1)
         
-        self.pretrained = torch.hub.load('../torchhub/facebookresearch_dinov2_main', 'dinov2_{:}14'.format(encoder), source='local', pretrained=False)
+        # Get the absolute path to torchhub directory
+        import os
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        repo_root = os.path.abspath(os.path.join(current_dir, '../../../../../'))
+        torchhub_path = os.path.join(repo_root, 'torchhub/facebookresearch_dinov2_main')
+        
+        self.pretrained = torch.hub.load(torchhub_path, 'dinov2_{:}14'.format(encoder), source='local', pretrained=False)
         
         dim = self.pretrained.blocks[0].attn.qkv.in_features
         

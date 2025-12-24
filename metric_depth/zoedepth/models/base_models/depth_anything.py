@@ -338,7 +338,15 @@ class DepthAnythingCore(nn.Module):
         
         depth_anything = DPT_DINOv2(out_channels=[256, 512, 1024, 1024], use_clstoken=False)
         
-        state_dict = torch.load('./checkpoints/depth_anything_vitl14.pth', map_location='cpu')
+        # Get absolute path to checkpoints directory
+        import os
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        # From: metric_depth/zoedepth/models/base_models/depth_anything.py
+        # To: Depth-Anything/checkpoints/
+        repo_root = os.path.abspath(os.path.join(current_dir, '../../../../'))
+        checkpoint_path = os.path.join(repo_root, 'checkpoints/depth_anything_vitl14.pth')
+        
+        state_dict = torch.load(checkpoint_path, map_location='cpu')
         depth_anything.load_state_dict(state_dict)
         
         kwargs.update({'keep_aspect_ratio': force_keep_ar})

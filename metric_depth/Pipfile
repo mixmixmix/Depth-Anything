@@ -1,0 +1,25 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+torch = "*"
+torchvision = "*"
+opencv-python = "*"
+pillow = "*"
+numpy = "*"
+tqdm = "*"
+matplotlib = "*"
+scipy = "*"
+h5py = "*"
+wandb = "*"
+gdown = "*"
+omegaconf = "*"
+einops = "*"
+timm = "==0.6.7"
+
+[dev-packages]
+
+[requires]
+python_version = "3.10"

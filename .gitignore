@@ -1,0 +1,7 @@
+depth_results*/
+*.jpeg
+ccvids
+checkpoints
+snaps
+*.jpg
+out
